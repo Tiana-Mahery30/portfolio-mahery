@@ -1,8 +1,20 @@
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
 html{
     scroll-behavior: smooth;
 }
 
+html, body{
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body{
+  margin: 0;
   font-family: "Montserrat", sans-serif;
   font-optical-sizing: auto;
   font-style: normal;
@@ -169,20 +181,35 @@ nav a.active{
         transform: none;
         transition: none;
     }
+
+    .job-name,
+    .text-description,
+    .description,
+    .button-view{
+        animation: none;
+    }
+
+    .tech-track{
+        animation: none;
+    }
 }
 
 .job-name{
   font-family: "Space Grotesk", sans-serif;
   font-optical-sizing: auto;
   font-weight: 800;
-  font-size: clamp(3.2em, 8vw, 10em);
+  font-size: clamp(2.6em, 8vw, 10em);
   font-style: normal;
   line-height: 1.1;
   animation: fadeUp 0.8s ease-out forwards;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 main{
     margin: 20px 80px;
+    max-width: 100%;
+    overflow-x: hidden;
 }
 
 .hero-container{
@@ -191,10 +218,17 @@ main{
     margin-top: 100px;
 }
 
+.job-details{
+    max-width: 100%;
+    min-width: 0;
+}
+
 .text-description{
     font-size: 2.5em;
     margin: 30px 0px;
     animation: fadeUp 0.8s ease-out 0.2s backwards;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .description{
@@ -274,8 +308,8 @@ main{
 .burger{
     display: none;
     position: relative;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: none;
     background: none;
@@ -658,9 +692,11 @@ main{
 .text{
     font-family: "Space Grotesk", sans-serif;
     font-weight: 400;
-    font-size: 3.2em;
+    font-size: 5em;
     line-height: 1.15;
     text-transform: uppercase;
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .contact{
@@ -998,6 +1034,10 @@ main{
         font-size: 1.8em;
     }
 
+    .desktop-only{
+        display: none;
+    }
+
     .fond-img{
         width: 350px;
         height: auto;
@@ -1062,6 +1102,10 @@ main{
 
     .service-details{
         font-size: 0.9em;
+    }
+
+    .service-details br{
+        display: none;
     }
 
     /* --- ABOUT / SKILLS --- */
@@ -1155,6 +1199,10 @@ main{
 
     .description{
         font-size: 1em;
+    }
+
+    .desktop-only{
+        display: none;
     }
 
     .button-view{
