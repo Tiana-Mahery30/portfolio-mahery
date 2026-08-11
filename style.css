@@ -94,7 +94,7 @@ nav{
     gap: 100px;
 }
 
-nav a{
+nav a, a{
     position: relative;
     display: inline-block;
     text-decoration: none;
