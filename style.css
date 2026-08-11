@@ -423,6 +423,17 @@ main{
     transform: scale(1.05);
 }
 
+.h1-work{
+  font-size: 3em;
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.1;
+  text-transform: uppercase;
+
+}
+
 /* ============================
    SERVICES SECTION
    ============================ */
@@ -690,13 +701,13 @@ main{
 }
 
 .text{
-    font-family: "Space Grotesk", sans-serif;
-    font-weight: 400;
-    font-size: 5em;
-    line-height: 1.15;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-    word-break: break-word;
+  font-family: "Space Grotesk", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+  line-height: 1.1;
+  text-transform: uppercase;
+  font-size: 5em;
 }
 
 .contact{
@@ -1189,6 +1200,7 @@ main{
 
     .job-name{
         line-height: 1.15;
+        font-size: 4em;
     }
 
     .text-description{
