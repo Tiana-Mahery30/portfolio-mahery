@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
     <link rel="icon" type="image/png" href="img/icon-onglet.png">
     <title>TM LAB — Web Developer Portfolio</title>
 </head>
@@ -112,24 +113,14 @@
         <div class="list-work reveal">
             <div class="head-work">
                 <h1 class="h1-work">MY WORK</h1>
-                <a class="view-all-link">
+                <a class="view-all-link" id="viewAllBtn" href="#projectsGrid" role="button">
                     <span class="star"> VIEW ALL PROJECT </span>
                     <span translate="no" class="material-symbols-outlined notranslate" style="color: #1b1b1b;">
                         call_made
                     </span>
                 </a>
             </div>
-            <div class="img-work-container">
-                <div class="img-work-wrapper">
-                    <img src="img/img1.jpeg" class="img-work" alt="Aperçu du projet 1" loading="lazy">
-                </div>
-                <div class="img-work-wrapper">
-                    <img src="img/img2.jpeg" class="img-work" alt="Aperçu du projet 2" loading="lazy">
-                </div>
-                <div class="img-work-wrapper">
-                    <img src="img/img3.jpeg" class="img-work" alt="Aperçu du projet 3" loading="lazy">
-                </div>
-            </div>
+            <div class="projects-grid" id="projectsGrid"></div>
         </div>
 
         <div class="service-container reveal" id="service">
@@ -506,6 +497,8 @@
                 });
         });
     </script>
+
+    <script src="projects.js" defer></script>
 
 </body>
 </html>
