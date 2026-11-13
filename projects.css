@@ -1,10 +1,10 @@
 /* ==========================================================
    PROJECTS — cartes + modale (fichier séparé, style.css intact)
-   Ajuste les 3 variables ci-dessous pour coller à ta charte.
+   Palette portfolio : #E0F2FE (soft) · #1b1b1b (ink) · #C2185B (accent)
    ========================================================== */
 :root {
     --pj-ink: #1b1b1b;
-    --pj-accent: #0284c7;
+    --pj-accent: #C2185B;
     --pj-soft: #E0F2FE;
 }
 
@@ -32,8 +32,8 @@
 .pj-card:hover,
 .pj-card:focus-visible {
     transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(27, 27, 27, .14);
-    border-color: var(--pj-ink);
+    box-shadow: 0 18px 40px rgba(194, 24, 91, .14);
+    border-color: var(--pj-accent);
     outline: none;
 }
 
@@ -59,7 +59,7 @@
     bottom: 12px;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(27, 27, 27, .85);
+    background: var(--pj-accent);
     color: #fff;
     font-size: 12px;
 }
@@ -91,15 +91,60 @@
     overflow: hidden;
 }
 
-.pj-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.pj-tags li {
-    padding: 4px 10px;
+/* ---------- stack visuelle avec logos (cartes + modale) ---------- */
+.pj-stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.pj-stack-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px 5px 8px;
     border-radius: 999px;
     background: var(--pj-soft);
+    border: 1px solid rgba(27, 27, 27, .06);
+    transition: background .25s ease, border-color .25s ease;
+}
+
+.pj-stack-item i {
+    font-size: 1em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.pj-stack-item span {
     font-size: 12px;
     font-weight: 500;
+    color: var(--pj-ink);
+    white-space: nowrap;
 }
-.pj-tags .pj-tag-more { background: transparent; border: 1px solid rgba(27, 27, 27, .2); }
+
+.pj-stack-more {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid rgba(194, 24, 91, .4);
+    color: var(--pj-accent);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pj-card:hover .pj-stack-item {
+    background: #fff;
+    border-color: rgba(194, 24, 91, .35);
+}
+
+.pj-card:hover .pj-stack-item span {
+    color: var(--pj-accent);
+}
 
 .pj-card-more {
     margin-top: auto;
@@ -109,8 +154,15 @@
     gap: 4px;
     font-weight: 600;
     font-size: .95rem;
+    color: var(--pj-ink);
+    transition: color .25s ease;
 }
-.pj-card-more .material-symbols-outlined { font-size: 1.1em; transition: transform .2s ease; }
+.pj-card-more .material-symbols-outlined {
+    font-size: 1.1em;
+    color: var(--pj-accent);
+    transition: transform .2s ease;
+}
+.pj-card:hover .pj-card-more { color: var(--pj-accent); }
 .pj-card:hover .pj-card-more .material-symbols-outlined { transform: translate(3px, -3px); }
 
 /* ---------- modale ---------- */
@@ -122,7 +174,7 @@
     align-items: center;
     justify-content: center;
     padding: 24px;
-    background: rgba(15, 23, 42, .65);
+    background: rgba(27, 27, 27, .65);
     backdrop-filter: blur(4px);
 }
 .pj-modal.open { display: flex; animation: pjFade .2s ease; }
@@ -155,15 +207,16 @@
     color: var(--pj-ink);
     box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
     cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
 }
-.pj-close:hover { background: var(--pj-ink); color: #fff; }
+.pj-close:hover { background: var(--pj-accent); color: #fff; transform: rotate(90deg); }
 
 .pj-gallery {
     display: flex;
     flex-direction: column;
     gap: 10px;
     padding: 20px;
-    background: #f1f5f9;
+    background: var(--pj-ink);
     min-width: 0;
     overflow-y: auto;
 }
@@ -171,8 +224,8 @@
     position: relative;
     aspect-ratio: 16 / 10;
     border-radius: 12px;
-    background: #fff;
-    border: 1px solid rgba(27, 27, 27, .1);
+    background: #0f0f0f;
+    border: 1px solid rgba(224, 242, 254, .1);
     overflow: hidden;
 }
 .pj-main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -188,15 +241,23 @@
     place-items: center;
     border: none;
     border-radius: 50%;
-    background: rgba(27, 27, 27, .8);
-    color: #fff;
+    background: rgba(224, 242, 254, .85);
+    color: var(--pj-ink);
     cursor: pointer;
+    transition: background .2s ease, color .2s ease;
 }
-.pj-nav:hover { background: var(--pj-accent); }
+.pj-nav:hover { background: var(--pj-accent); color: #fff; }
 .pj-prev { left: 10px; }
 .pj-next { right: 10px; }
 
-.pj-caption { margin: 0; font-size: .9rem; opacity: .75; text-align: center; min-height: 1.3em; }
+.pj-caption {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--pj-soft);
+    opacity: .85;
+    text-align: center;
+    min-height: 1.3em;
+}
 
 .pj-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .pj-thumbs button {
@@ -210,13 +271,22 @@
     overflow: hidden;
     cursor: pointer;
     opacity: .6;
+    transition: opacity .2s ease, border-color .2s ease;
 }
-.pj-thumbs button.active { border-color: var(--pj-ink); opacity: 1; }
+.pj-thumbs button.active { border-color: var(--pj-accent); opacity: 1; }
 .pj-thumbs button:hover { opacity: 1; }
 .pj-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
 
 .pj-info { padding: 32px 28px 28px; overflow-y: auto; min-width: 0; }
-.pj-info-cat { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--pj-accent); font-weight: 600; padding-right: 40px; }
+.pj-info-cat {
+    margin: 0 0 6px;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--pj-accent);
+    font-weight: 600;
+    padding-right: 40px;
+}
 .pj-info h2 { margin: 0; font-size: 2rem; line-height: 1.1; }
 .pj-info-sub { margin: 6px 0 16px; font-weight: 500; opacity: .8; }
 .pj-info-text { margin: 0 0 12px; line-height: 1.6; font-size: .95rem; }
@@ -224,7 +294,22 @@
 .pj-section { margin-top: 22px; }
 .pj-section h4 { margin: 0 0 10px; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
 .pj-list { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; line-height: 1.5; }
-.pj-stack-title { margin: 12px 0 6px; font-size: .85rem; font-weight: 600; opacity: .7; }
+.pj-stack-title {
+    margin: 12px 0 6px;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--pj-accent);
+}
+
+/* Variante modale : chips sur fond blanc, légèrement plus grands */
+.pj-stack--modal .pj-stack-item {
+    background: #fff;
+    border-color: rgba(27, 27, 27, .12);
+}
+.pj-stack--modal .pj-stack-item i { font-size: 1.15em; }
+.pj-stack--modal .pj-stack-item span { font-size: 12px; }
 
 .pj-links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
 .pj-link {

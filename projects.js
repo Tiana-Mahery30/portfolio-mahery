@@ -10,6 +10,71 @@
 
     const P = 'img/projects/';
 
+    /* ---------- mapping nom d'outil -> classe Devicon ---------- */
+    const DEVICON = {
+        // Frontend
+        'HTML5 / CSS3':     'devicon-html5-plain colored',
+        'HTML':             'devicon-html5-plain colored',
+        'CSS':              'devicon-css3-plain colored',
+        'JavaScript':       'devicon-javascript-plain colored',
+        'Tailwind':         'devicon-tailwindcss-plain colored',
+        'Tailwind CSS':     'devicon-tailwindcss-plain colored',
+        'React':            'devicon-react-original colored',
+        'Angular':          'devicon-angularjs-plain colored',
+        'Chart.js':         'devicon-chartjs-plain colored',
+        'Leaflet':          'devicon-leaflet-plain colored',
+        'Leaflet.js':       'devicon-leaflet-plain colored',
+        'Leaflet.js + OpenStreetMap': 'devicon-leaflet-plain colored',
+        'Flutter':          'devicon-flutter-plain colored',
+        'Flutter (Dart)':   'devicon-flutter-plain colored',
+        'Dart':             'devicon-dart-plain colored',
+
+        // Backend
+        'Python':           'devicon-python-plain colored',
+        'Python 3.12':      'devicon-python-plain colored',
+        'FastAPI':          'devicon-fastapi-plain colored',
+        'SQLAlchemy':       'devicon-sqlalchemy-plain colored',
+        'SQLAlchemy / SQLite': 'devicon-sqlite-plain colored',
+        'PostgreSQL':       'devicon-postgresql-plain colored',
+        'SQLite':           'devicon-sqlite-plain colored',
+        'MySQL':            'devicon-mysql-plain colored',
+        'PHP':              'devicon-php-plain colored',
+        'Express':          'devicon-express-original colored',
+        'Pydantic':         'devicon-pydantic-plain colored',
+        'JWT (python-jose)':'devicon-jwt-plain colored',
+        'JWT / Bcrypt':     'devicon-jwt-plain colored',
+        'Firebase':         'devicon-firebase-plain colored',
+        'Firebase (Firestore, Auth, Storage)': 'devicon-firebase-plain colored',
+        'Firebase Admin':   'devicon-firebase-plain colored',
+        'Firebase JS SDK':  'devicon-firebase-plain colored',
+
+        // IoT / embedded
+        'ESP32':            'devicon-embeddedc-plain colored',
+        'C++ / Arduino':    'devicon-cplusplus-plain colored',
+        'Arduino':          'devicon-arduino-plain colored',
+        'MQTT / Mosquitto': 'devicon-mqtt-plain colored',
+        'MQTT':             'devicon-mqtt-plain colored',
+
+        // Data / AI
+        'scikit-learn':     'devicon-scikitlearn-plain colored',
+        'Groq API':         'devicon-openai-plain colored',
+        'ReportLab':        'devicon-python-plain colored',
+
+        // Tools
+        'Git / GitHub':     'devicon-git-plain colored',
+        'Git':              'devicon-git-plain colored',
+        'VS Code':          'devicon-vscode-plain colored',
+        'Ubuntu 24.04':     'devicon-ubuntu-plain colored',
+        'Docker':           'devicon-docker-plain colored',
+        'Vercel':           'devicon-vercel-original colored',
+        'Postman':          'devicon-postman-plain colored',
+        'Figma':            'devicon-figma-plain colored'
+    };
+
+    function deviconFor(name) {
+        return DEVICON[name] || null;
+    }
+
     const PROJECTS = [
         {
             id: 'domotia',
@@ -38,7 +103,7 @@
                 'Frontend': ['HTML5 / CSS3', 'JavaScript', 'Chart.js', 'Firebase JS SDK'],
                 'Tools': ['VS Code', 'Git / GitHub', 'Ubuntu 24.04', 'Uvicorn', 'Tailscale']
             },
-            tags: ['ESP32', 'MQTT', 'FastAPI', 'PostgreSQL', 'WebSocket', 'scikit-learn', 'Groq AI'],
+            tags: ['ESP32', 'MQTT', 'FastAPI', 'PostgreSQL', 'scikit-learn', 'Groq API'],
             links: [],
             images: [
                 { src: P + 'domotia/dashboard.webp', alt: 'DOMOTIA dashboard with live sensor data and temperature prediction chart', caption: 'Real-time dashboard with temperature & humidity prediction' },
@@ -75,7 +140,7 @@
                 'Frontend': ['HTML5 / CSS3', 'Tailwind CSS', 'JavaScript', 'Chart.js', 'Lucide Icons'],
                 'Tools & deployment': ['VS Code', 'Git / GitHub', 'Uvicorn', 'Bash & Batch scripts']
             },
-            tags: ['FastAPI', 'SQLAlchemy', 'WebSocket', 'Tailwind', 'Chart.js', 'ReportLab'],
+            tags: ['FastAPI', 'SQLAlchemy', 'Tailwind CSS', 'Chart.js', 'ReportLab'],
             links: [],
             images: [
                 { src: P + 'lima/dashboard.webp', alt: 'LIMA Maintenance technician dashboard', caption: 'Technician dashboard: reports, fleet status, urgent items' },
@@ -103,12 +168,12 @@
                 'Admin dashboard with statistics and PDF export'
             ],
             stack: {
-                'Backend': ['FastAPI', 'Firebase (Firestore, Auth, Storage)', 'PyJWT', 'qrcode'],
+                'Backend': ['FastAPI', 'Firebase', 'PyJWT', 'qrcode'],
                 'Web (Admin & Authority)': ['HTML5 / CSS3', 'Tailwind CSS', 'JavaScript', 'Leaflet.js + OpenStreetMap', 'html2pdf.js', 'QRCode.js'],
                 'Mobile (Civilian)': ['Flutter (Dart)'],
                 'Real time & tools': ['Server-Sent Events', 'VS Code', 'Git / GitHub', 'Postman']
             },
-            tags: ['FastAPI', 'Firebase', 'Flutter', 'Leaflet', 'SSE', 'Tailwind'],
+            tags: ['FastAPI', 'Firebase', 'Flutter', 'Leaflet', 'Tailwind CSS'],
             links: [],
             images: [
                 { src: P + 'madaalert/dashboard.webp', alt: 'MadaAlert admin dashboard with incident map', caption: 'Admin dashboard with incident map and latest reports' }
@@ -126,8 +191,11 @@
                 'Responsive layout with a purple identity matching her work, and a deployment on Vercel.'
             ],
             highlights: [],
-            stack: {},
-            tags: ['Responsive', 'UI design', 'Vercel'],
+            stack: {
+                'Frontend': ['HTML5 / CSS3', 'JavaScript'],
+                'Deployment': ['Vercel']
+            },
+            tags: ['HTML5 / CSS3', 'JavaScript', 'Vercel'],
             links: [{ label: 'Live site', url: 'https://dzao-portfolio-261.vercel.app/' }],
             images: [
                 { src: P + 'dzao/1.webp', alt: 'Dzao Visual portfolio hero section', caption: 'Hero section' },
@@ -153,6 +221,20 @@
         s.setAttribute('translate', 'no');
         s.setAttribute('aria-hidden', 'true');
         return s;
+    }
+
+    /* Construit un <li> de stack avec logo Devicon si connu */
+    function buildStackItem(name) {
+        const li = el('li', 'pj-stack-item');
+        const iconClass = deviconFor(name);
+        if (iconClass) {
+            const i = document.createElement('i');
+            i.className = iconClass;
+            i.setAttribute('aria-hidden', 'true');
+            li.appendChild(i);
+        }
+        li.appendChild(el('span', null, name));
+        return li;
     }
 
     /* ---------- cards ---------- */
@@ -181,10 +263,15 @@
         body.appendChild(el('h3', 'pj-card-title', project.title));
         body.appendChild(el('p', 'pj-card-text', project.summary));
 
-        const tags = el('ul', 'pj-tags');
-        project.tags.slice(0, 4).forEach((t) => tags.appendChild(el('li', null, t)));
-        if (project.tags.length > 4) tags.appendChild(el('li', 'pj-tag-more', '+' + (project.tags.length - 4)));
-        body.appendChild(tags);
+        /* --- Stack visuelle avec logos --- */
+        const stack = el('ul', 'pj-stack');
+        project.tags.slice(0, 5).forEach((t) => {
+            stack.appendChild(buildStackItem(t));
+        });
+        if (project.tags.length > 5) {
+            stack.appendChild(el('li', 'pj-stack-more', '+' + (project.tags.length - 5)));
+        }
+        body.appendChild(stack);
 
         const more = el('span', 'pj-card-more notranslate', 'View details ');
         more.setAttribute('translate', 'no');
@@ -307,16 +394,12 @@
             const s = section('Tech stack');
             groups.forEach((g) => {
                 s.appendChild(el('p', 'pj-stack-title', g));
-                const ul = el('ul', 'pj-tags');
-                project.stack[g].forEach((t) => ul.appendChild(el('li', null, t)));
+                const ul = el('ul', 'pj-stack pj-stack--modal');
+                project.stack[g].forEach((t) => {
+                    ul.appendChild(buildStackItem(t));
+                });
                 s.appendChild(ul);
             });
-            info.appendChild(s);
-        } else if (project.tags.length) {
-            const s = section('Highlights');
-            const ul = el('ul', 'pj-tags');
-            project.tags.forEach((t) => ul.appendChild(el('li', null, t)));
-            s.appendChild(ul);
             info.appendChild(s);
         }
 
@@ -354,7 +437,7 @@
         fillInfo(project);
         showImage(0);
         modal.classList.add('open');
-        document.body.classList.add('menu-open'); // réutilise le blocage de scroll existant
+        document.body.classList.add('menu-open');
         closeBtn.focus();
     }
 
@@ -376,7 +459,6 @@
         else if (e.key === 'ArrowLeft') showImage(index - 1);
         else if (e.key === 'ArrowRight') showImage(index + 1);
         else if (e.key === 'Tab') {
-            // piège de focus simple dans la modale
             const f = dialog.querySelectorAll('button, a[href]');
             const visible = Array.from(f).filter((n) => n.offsetParent !== null);
             if (!visible.length) return;
