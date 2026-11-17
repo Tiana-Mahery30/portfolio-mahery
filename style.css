@@ -1405,3 +1405,71 @@ main{
         gap: 20px;
     }
 }
+
+/* ============================
+   SWITCH LANGUE EN / FR
+   ============================ */
+.header-actions{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.lang-switch{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 88px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid #1b1b1b;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85em;
+    font-weight: 600;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.lang-opt{
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1b1b1b;
+    transition: color 0.3s ease;
+}
+
+.lang-thumb{
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc(50% - 2px);
+    height: calc(100% - 4px);
+    border-radius: 999px;
+    background-color: #C2185B;
+    transition: transform 0.3s ease;
+}
+
+/* État EN (par défaut) */
+.lang-switch .lang-opt:first-child{ color: #E0F2FE; }
+
+/* État FR */
+.lang-switch.is-fr .lang-thumb{ transform: translateX(100%); }
+.lang-switch.is-fr .lang-opt:first-child{ color: #1b1b1b; }
+.lang-switch.is-fr .lang-opt:nth-child(2){ color: #E0F2FE; }
+
+/* Cache la barre Google Translate */
+.skiptranslate iframe,
+.goog-te-banner-frame{ display: none !important; }
+body{ top: 0 !important; }
+
+/* Menu burger (tablette / mobile) */
+@media (max-width: 1024px){
+    .header-actions{
+        flex-direction: column;
+        gap: 25px;
+    }
+}

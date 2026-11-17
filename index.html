@@ -48,11 +48,21 @@
                         <p>contact</p>
                     </a>
                 </nav>
-                <div class="btn-talk">
-                    let's talk
-                    <span translate="no" class="material-symbols-outlined notranslate">
-                        call_made
-                    </span>            
+
+                <div class="header-actions">
+                    <button type="button" class="lang-switch notranslate" id="langSwitch" translate="no"
+                            role="switch" aria-checked="false" aria-label="Langue : English / Français">
+                        <span class="lang-opt">EN</span>
+                        <span class="lang-opt">FR</span>
+                        <span class="lang-thumb"></span>
+                    </button>
+
+                    <div class="btn-talk">
+                        let's talk
+                        <span translate="no" class="material-symbols-outlined notranslate">
+                            call_made
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -314,6 +324,9 @@
         </div>
     </div>
 
+    <!-- Conteneur caché requis par Google Translate -->
+    <div id="google_translate_element" style="display:none"></div>
+
     <!-- SDK officiel EmailJS -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
@@ -496,7 +509,47 @@
                     submitBtn.textContent = originalBtnText;
                 });
         });
+
+        /* ==========================================================
+           SWITCH EN / FR (Google Translate)
+           ========================================================== */
+        const langSwitch = document.getElementById('langSwitch');
+
+        function getCurrentLang() {
+            return /googtrans=\/en\/fr/.test(document.cookie) ? 'fr' : 'en';
+        }
+
+        function updateSwitchUI(lang) {
+            langSwitch.classList.toggle('is-fr', lang === 'fr');
+            langSwitch.setAttribute('aria-checked', String(lang === 'fr'));
+        }
+
+        function setLang(lang) {
+            if (lang === 'fr') {
+                document.cookie = 'googtrans=/en/fr; path=/';
+            } else {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=' + location.hostname;
+            }
+            location.reload();
+        }
+
+        updateSwitchUI(getCurrentLang());
+
+        langSwitch.addEventListener('click', () => {
+            setLang(getCurrentLang() === 'fr' ? 'en' : 'fr');
+        });
+
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'en', includedLanguages: 'en,fr', autoDisplay: false },
+                'google_translate_element'
+            );
+        }
     </script>
+
+    <!-- Script Google Translate (appelle googleTranslateElementInit) -->
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
     <script src="projects.js" defer></script>
 
