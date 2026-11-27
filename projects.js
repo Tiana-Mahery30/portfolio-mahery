@@ -106,15 +106,14 @@
             tags: ['ESP32', 'MQTT', 'FastAPI', 'PostgreSQL', 'scikit-learn', 'Groq API'],
             links: [],
             images: [
-                { src: P + 'domotia/dashboard.webp', alt: 'DOMOTIA dashboard with live sensor data and temperature prediction chart', caption: 'Real-time dashboard with temperature & humidity prediction' },
-                { src: P + 'domotia/assistant-ia.webp', alt: 'DOMOTIA AI assistant executing commands in natural language', caption: 'AI assistant: natural-language control and PDF report generation' },
-                { src: P + 'domotia/actuators.webp', alt: 'DOMOTIA actuator control panel', caption: 'Remote control of door, lights, window and fan' },
-                { src: P + 'domotia/mobile-dashboard.webp', alt: 'DOMOTIA dashboard on mobile', caption: 'Responsive dashboard (mobile)', portrait: true },
-                { src: P + 'domotia/mobile-assistant-ia.webp', alt: 'DOMOTIA AI assistant on mobile', caption: 'AI assistant (mobile)', portrait: true },
-                { src: P + 'domotia/mobile-actuators.webp', alt: 'DOMOTIA actuator control on mobile', caption: 'Actuator control (mobile)', portrait: true },
-                { src: P + 'domotia/mobile-rfid.webp', alt: 'DOMOTIA RFID access history on mobile', caption: 'RFID access control (mobile)', portrait: true },
-                { src: P + 'domotia/mobile-menu.webp', alt: 'DOMOTIA navigation menu on mobile', caption: 'Navigation menu (mobile)', portrait: true },
-                { src: P + 'domotia/mobile-login.webp', alt: 'DOMOTIA login screen on mobile', caption: 'Login (mobile)', portrait: true }
+                { src: P + 'domotia/dashboard.png', alt: 'DOMOTIA dashboard with live sensor data and temperature prediction chart', caption: 'Real-time dashboard with temperature & humidity prediction' },
+                { src: P + 'domotia/commande.png', alt: 'DOMOTIA actuator control panel', caption: 'Remote control of door, lights, window and fan' },
+                { src: P + 'domotia/assistantIA.png', alt: 'DOMOTIA AI assistant executing commands in natural language', caption: 'AI assistant: natural-language control and PDF report generation' },
+                { src: P + 'domotia/jarvis.png', alt: 'DOMOTIA Jarvis assistant', caption: 'Jarvis assistant' },
+                { src: P + 'domotia/historiqueRFID.png', alt: 'DOMOTIA RFID access history', caption: 'RFID access control history' },
+                { src: P + 'domotia/scenario.png', alt: 'DOMOTIA automation scenarios', caption: 'Automation scenarios' },
+                { src: P + 'domotia/membre.png', alt: 'DOMOTIA family members management', caption: 'Family members management' },
+                { src: P + 'domotia/parametre.png', alt: 'DOMOTIA settings and automation thresholds', caption: 'Settings and automation thresholds' }
             ]
         },
         {
